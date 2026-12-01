@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   stream, use `(string) $stream` or call `$stream->rewind()` before `$stream->getContents()`.
   Streams created from strings or copies start at position zero, so an immediate `write()` now overwrites from the
   beginning. To append, call `$stream->seek(0, SEEK_END)` before writing.
+- `MultipartStream` no longer consumes a non-seekable part to detect its content type: the part is sent with its
+  contents and `application/octet-stream`, without a `content-length` header, unless these headers are given
 
 ## [3.4.0] - 2026-11-24
 
