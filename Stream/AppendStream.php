@@ -82,7 +82,18 @@ class AppendStream implements StreamInterface
      */
     public function isSeekable(): bool
     {
-        return $this->seekable;
+        if (!$this->seekable) {
+            return false;
+        }
+
+        // Streams can change after being added, like an AppendStream receiving new streams
+        foreach ($this->stream as $stream) {
+            if (!$stream->isSeekable()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -224,6 +235,10 @@ class AppendStream implements StreamInterface
      */
     public function rewind(): void
     {
+        if (!$this->isSeekable()) {
+            throw new RuntimeException('Unable to rewind stream');
+        }
+
         $this->current = 0;
         $this->position = 0;
 

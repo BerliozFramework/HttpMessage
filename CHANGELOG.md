@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AppendStream::read()` no longer loses the last byte of a non-seekable stream, reads by chunks instead of byte by
   byte, returns an empty string when there is no stream to read (`eof()` is then `true`), and no longer loops
   forever on a stream that has no data available yet
+- `AppendStream::isSeekable()` and `MultipartStream::isSeekable()` return `false` when a stream added to a nested
+  `AppendStream` is not seekable, such as a non-seekable multipart part; `rewind()` is then refused before any
+  stream is moved
 
 ## [3.4.0] - 2026-11-24
 
