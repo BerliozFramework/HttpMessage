@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-01
+
 ### Fixed
 
 - `AppendStream::read()` no longer loses the last byte of a non-seekable stream, reads by chunks instead of byte by
