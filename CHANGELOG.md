@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `AppendStream::read()` no longer loses the last byte of a non-seekable stream, reads by chunks instead of byte by
+  byte, returns an empty string when there is no stream to read (`eof()` is then `true`), and no longer loops
+  forever on a stream that has no data available yet
+
 ## [3.4.0] - 2026-11-24
 
 ### Added

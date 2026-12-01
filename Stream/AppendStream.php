@@ -178,6 +178,11 @@ class AppendStream implements StreamInterface
      */
     public function eof(): bool
     {
+        // No stream, or position beyond the last one
+        if (!isset($this->stream[$this->current])) {
+            return true;
+        }
+
         if ($this->current === (count($this->stream) - 1)) {
             return end($this->stream)->eof();
         }
@@ -246,21 +251,27 @@ class AppendStream implements StreamInterface
 
         $str = '';
 
-        do {
+        while (strlen($str) < $length && isset($this->stream[$this->current])) {
             $currentStream = $this->stream[$this->current];
-            $char = $currentStream->read(1);
+            $chunk = $currentStream->read($length - strlen($str));
+            $str .= $chunk;
+            $this->position += strlen($chunk);
 
-            if (false === $currentStream->eof()) {
-                $str .= $char;
-                $this->position++;
-            }
+            if ($currentStream->eof()) {
+                // Stay on the last stream, eof() relies on it
+                if (!isset($this->stream[$this->current + 1])) {
+                    break;
+                }
 
-            if ($currentStream->eof() && false === $this->eof()) {
                 $this->current++;
+                continue;
             }
-        } while (strlen($str) < $length && !$this->eof());
 
-        $this->position = min($this->position, $this->getSize());
+            // No data available for now
+            if ('' === $chunk) {
+                break;
+            }
+        }
 
         return $str;
     }
