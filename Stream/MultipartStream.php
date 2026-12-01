@@ -266,7 +266,7 @@ class MultipartStream implements StreamInterface
         if (!array_key_exists('content-type', $headers)) {
             try {
                 $finfo = new finfo(FILEINFO_MIME);
-                $contentType = null !== $filename ? $finfo->file($filename) : $finfo->buffer($stream->getContents());
+                $contentType = null !== $filename ? $finfo->file($filename) : $finfo->buffer((string)$stream);
             } catch (Throwable) {
                 $contentType = 'application/octet-stream';
             }

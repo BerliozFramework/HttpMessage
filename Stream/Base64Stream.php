@@ -47,6 +47,7 @@ class Base64Stream extends MemoryStream
         if (is_resource($filter)) {
             stream_filter_remove($filter);
         }
+        $this->rewind();
     }
 
     /**

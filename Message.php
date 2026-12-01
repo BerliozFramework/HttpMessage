@@ -79,6 +79,7 @@ abstract class Message implements MessageInterface, Stringable
 
         $stream = new Stream();
         $stream->write((string)$body);
+        $stream->rewind();
 
         return $stream;
     }

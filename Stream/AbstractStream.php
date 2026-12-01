@@ -82,7 +82,17 @@ abstract class AbstractStream implements StreamInterface, Stringable
         }
 
         try {
-            return $this->getContents();
+            if (!$this->isSeekable()) {
+                return $this->getContents();
+            }
+
+            $position = $this->tell();
+            $this->rewind();
+            try {
+                return $this->getContents();
+            } finally {
+                $this->seek($position);
+            }
         } catch (Exception) {
             return '';
         }
@@ -159,19 +169,9 @@ abstract class AbstractStream implements StreamInterface, Stringable
      */
     public function getContents(): string
     {
-        $currentPosition = $this->tell();
-        if ($this->isSeekable()) {
-            $this->rewind();
-        }
         $contents = '';
-
-        while (false === $this->eof()) {
-            $contents .= $this->read(4096);
-        }
-
-        // Restore position
-        if ($this->isSeekable()) {
-            $this->seek($currentPosition);
+        while (!$this->eof() && '' !== ($chunk = $this->read(4096))) {
+            $contents .= $chunk;
         }
 
         return $contents;

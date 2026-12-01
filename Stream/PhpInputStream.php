@@ -41,6 +41,7 @@ class PhpInputStream extends Stream
         $fp = fopen('php://temp', 'w+');
         rewind(static::$phpInputFp);
         stream_copy_to_stream(static::$phpInputFp, $fp);
+        rewind($fp);
 
         parent::__construct($fp);
     }

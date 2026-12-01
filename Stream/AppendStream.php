@@ -59,7 +59,7 @@ class AppendStream implements StreamInterface
     public function __toString(): string
     {
         try {
-            return $this->getContents();
+            return implode('', $this->stream);
         } catch (Throwable) {
             return '';
         }
@@ -125,8 +125,12 @@ class AppendStream implements StreamInterface
     {
         $contents = '';
 
-        foreach ($this->stream as $stream) {
-            $contents .= $stream->getContents();
+        $count = count($this->stream);
+        for ($i = $this->current; $i < $count; $i++) {
+            $this->current = $i;
+            $chunk = $this->stream[$i]->getContents();
+            $this->position += strlen($chunk);
+            $contents .= $chunk;
         }
 
         return $contents;

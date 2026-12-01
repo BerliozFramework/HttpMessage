@@ -37,6 +37,7 @@ trait StreamFactoryTrait
     {
         $stream = new Stream();
         $stream->write($content);
+        $stream->rewind();
 
         return $stream;
     }

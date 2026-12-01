@@ -38,5 +38,6 @@ class MemoryStream extends Stream
 
         parent::__construct($fp);
         $this->initStream($contents);
+        $this->rewind();
     }
 }
