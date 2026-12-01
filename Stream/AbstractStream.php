@@ -235,6 +235,11 @@ abstract class AbstractStream implements StreamInterface, Stringable
             return null;
         }
 
+        // A socket, a pipe or a character device reports a size that is not the size of its contents
+        if (in_array(($stats['mode'] ?? 0) & 0170000, [0140000, 0010000, 0020000], true)) {
+            return null;
+        }
+
         return $stats['size'];
     }
 

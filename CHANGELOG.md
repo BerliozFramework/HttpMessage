@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   beginning. To append, call `$stream->seek(0, SEEK_END)` before writing.
 - `MultipartStream` no longer consumes a non-seekable part to detect its content type: the part is sent with its
   contents and `application/octet-stream`, without a `content-length` header, unless these headers are given
+- `getSize()` returns `null` instead of `0` for a stream on a socket, a pipe or a character device, whose size is
+  not known; `AppendStream` and `MultipartStream` then return `null` too instead of a size that is too short
 
 ## [3.4.0] - 2026-11-24
 
